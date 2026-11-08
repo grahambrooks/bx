@@ -1,0 +1,19 @@
+tests/end_to_end.rs
+  s_fd2b64001eb998::t_fedb3391de461e 416-418,504-521,581-584
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9801a5dd443294d4cac928dc2ea6065dad75a00d",
+  "prompts": {},
+  "sessions": {
+    "s_fd2b64001eb998": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4d14726a-fe18-49c8-9717-01cad01631a7",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
