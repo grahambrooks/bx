@@ -1,7 +1,0 @@
-# actionlint 1.7.12 predates the `code-quality` permission scope used by
-# actions/upload-code-coverage (public preview, 2026-12). Drop this once
-# actionlint knows the scope.
-paths:
-  .github/workflows/**/*.{yml,yaml}:
-    ignore:
-      - 'unknown permission scope "code-quality"'

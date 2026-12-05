@@ -86,44 +86,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: cargo test --locked --test tls_smoke -- --ignored
 
-  # Line coverage for GitHub's Code Quality coverage view (public preview).
-  # Linux only: one report per push is enough, and the other OS legs stay lean.
-  coverage:
-    name: coverage
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      code-quality: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          # PR head, not the merge commit, so coverage lines map onto the diff.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - run: rustup toolchain install && rustup component add llvm-tools-preview
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: coverage
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-llvm-cov
-      - name: Install bubblewrap and allow user namespaces
-        run: |
-          sudo apt-get update && sudo apt-get install -y bubblewrap
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Test with coverage
-        run: cargo llvm-cov --workspace --all-features --locked --cobertura --output-path coverage.xml
-      - name: Upload coverage report
-        # Fork PRs get a read-only token; skip rather than fail.
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/upload-code-coverage@v1
-        with:
-          file: coverage.xml
-          language: Rust
-          label: code-coverage/llvm-cov
-          # The endpoint 404s until Code Quality is available on this repo;
-          # warn rather than turn CI red. Remove once uploads succeed.
-          fail-on-error: false
-
   msrv:
     name: msrv — rust-version is the toolchain we build with
     runs-on: ubuntu-latest
