@@ -120,6 +120,9 @@ jobs:
           file: coverage.xml
           language: Rust
           label: code-coverage/llvm-cov
+          # The endpoint 404s until Code Quality is available on this repo;
+          # warn rather than turn CI red. Remove once uploads succeed.
+          fail-on-error: false
 
   msrv:
     name: msrv — rust-version is the toolchain we build with
