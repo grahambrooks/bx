@@ -28,6 +28,11 @@ pub(crate) fn install_crypto_provider() {
     ONCE.call_once(|| {
         // `install_default` errors only if a provider is already installed,
         // which is just as good an outcome as installing one ourselves.
+        //
+        // rustls 0.23.48 deprecates the ring provider (no post-quantum key
+        // exchange). We stay on ring deliberately: aws-lc-rs needs NASM to
+        // build for x86_64-pc-windows-msvc — see the TLS comment in Cargo.toml.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
 }
