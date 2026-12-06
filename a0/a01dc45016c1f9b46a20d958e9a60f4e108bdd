@@ -1,0 +1,19 @@
+src/tls.rs
+  s_3d343c46f394da::t_a6d4b4cacbedfd 31-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a0a01dc45016c1f9b46a20d958e9a60f4e108bdd",
+  "prompts": {},
+  "sessions": {
+    "s_3d343c46f394da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b932441-f77c-47a8-9a49-7134c78d08d4",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
